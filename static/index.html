@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跆拳道道场管理系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥋 跆拳道道场管理系统</h1>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="students">学员档案</button>
+            <button class="tab-btn" data-tab="attendance">训练签到</button>
+            <button class="tab-btn" data-tab="promotion">腰带晋级</button>
+            <button class="tab-btn" data-tab="competition">比赛获奖</button>
+            <button class="tab-btn" data-tab="stats">出勤率统计</button>
+        </nav>
+
+        <main>
+            <section id="students" class="tab-content active">
+                <div class="section-header">
+                    <h2>学员档案</h2>
+                    <button class="btn btn-primary" onclick="showStudentModal()">+ 添加学员</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>昵称</th>
+                                <th>年龄组</th>
+                                <th>当前腰带</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="attendance" class="tab-content">
+                <div class="section-header">
+                    <h2>训练签到记录</h2>
+                    <button class="btn btn-primary" onclick="showAttendanceModal()">+ 添加签到</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>学员</th>
+                                <th>日期</th>
+                                <th>训练类型</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="promotion" class="tab-content">
+                <div class="section-header">
+                    <h2>腰带晋级记录</h2>
+                    <button class="btn btn-primary" onclick="showPromotionModal()">+ 晋级记录</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>学员</th>
+                                <th>晋升腰带</th>
+                                <th>考试日期</th>
+                                <th>审核教练</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="promotion-table"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="competition" class="tab-content">
+                <div class="section-header">
+                    <h2>比赛获奖记录</h2>
+                    <button class="btn btn-primary" onclick="showCompetitionModal()">+ 获奖记录</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>学员</th>
+                                <th>赛事名</th>
+                                <th>日期</th>
+                                <th>项目</th>
+                                <th>获奖等级</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="competition-table"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="stats" class="tab-content">
+                <div class="section-header">
+                    <h2>本月训练出勤率统计</h2>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>学员</th>
+                                <th>本月应出勤天数</th>
+                                <th>实际签到次数</th>
+                                <th>出勤率</th>
+                                <th>进度</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stats-table"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
